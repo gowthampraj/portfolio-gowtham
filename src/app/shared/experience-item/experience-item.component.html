@@ -1,0 +1,35 @@
+<article class="experience-item">
+  <div class="experience-item__marker" aria-hidden="true"></div>
+
+  <div class="experience-item__period">{{ experience().period }}</div>
+
+  <div class="experience-item__content">
+    <header class="experience-item__header">
+      <div>
+        <p class="experience-item__role">{{ experience().role }}</p>
+        <h3 class="experience-item__company">{{ experience().company }}</h3>
+      </div>
+      <p class="experience-item__domain">{{ experience().domain }}</p>
+    </header>
+
+    @if (experience().client; as client) {
+      <p class="experience-item__context">Client: {{ client }}</p>
+    }
+
+    @if (experience().project; as project) {
+      <p class="experience-item__project">Project: {{ project }}</p>
+    }
+
+    <ul class="experience-item__responsibilities" aria-label="Responsibilities at {{ experience().company }}">
+      @for (responsibility of experience().responsibilities; track responsibility) {
+        <li>{{ responsibility }}</li>
+      }
+    </ul>
+
+    <ul class="experience-item__technologies" aria-label="Technologies used at {{ experience().company }}">
+      @for (technology of experience().technologies; track technology) {
+        <li>{{ technology }}</li>
+      }
+    </ul>
+  </div>
+</article>

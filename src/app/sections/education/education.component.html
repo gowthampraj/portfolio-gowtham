@@ -1,0 +1,22 @@
+@if (education.length) {
+  <section id="education" class="education page-width" aria-labelledby="education-heading">
+    <div class="education__header">
+      <p class="education__label"><span aria-hidden="true"></span>Education</p>
+      <h2 id="education-heading" class="education__heading">Education</h2>
+    </div>
+
+    <div class="education__list">
+      @for (item of education; track item.qualification) {
+        <article class="education-item">
+          <h3>{{ item.qualification }}</h3>
+          @if (item.institution) {
+            <p>{{ item.institution }}</p>
+          }
+          @if (item.period) {
+            <p>{{ item.period }}</p>
+          }
+        </article>
+      }
+    </div>
+  </section>
+}

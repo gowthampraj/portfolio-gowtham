@@ -1,0 +1,21 @@
+<section id="projects" class="projects page-width" aria-labelledby="projects-heading">
+  <div class="projects__header">
+    <p class="projects__label"><span aria-hidden="true"></span>Featured Projects</p>
+    <h2 id="projects-heading" class="projects__heading">Enterprise platforms across maritime and industrial domains.</h2>
+  </div>
+
+  <div class="projects__grid">
+    @for (project of featuredProjects; track project.id) {
+      <app-project-card [project]="project" />
+    }
+  </div>
+
+  <div class="projects__additional">
+    <h3 class="projects__additional-title">Additional Projects</h3>
+    <div class="projects__grid projects__grid--additional">
+      @for (project of additionalProjects; track project.id) {
+        <app-project-card [project]="project" />
+      }
+    </div>
+  </div>
+</section>

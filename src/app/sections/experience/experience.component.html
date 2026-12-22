@@ -1,0 +1,12 @@
+<section id="experience" class="experience page-width" aria-labelledby="experience-heading">
+  <div class="experience__header">
+    <p class="experience__label"><span aria-hidden="true"></span>Experience</p>
+    <h2 id="experience-heading" class="experience__heading">Professional experience across enterprise, maritime, and industrial systems.</h2>
+  </div>
+
+  <div class="experience__timeline">
+    @for (experience of experiences; track experience.id) {
+      <app-experience-item [experience]="experience" />
+    }
+  </div>
+</section>

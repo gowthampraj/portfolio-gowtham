@@ -1,0 +1,12 @@
+<section id="skills" class="skills page-width" aria-labelledby="skills-heading">
+  <div class="skills__header">
+    <p class="skills__label"><span aria-hidden="true"></span>Technical Skills</p>
+    <h2 id="skills-heading" class="skills__heading">A full-stack toolkit for building dependable systems.</h2>
+  </div>
+
+  <div class="skills__grid">
+    @for (group of skillGroups; track group.title) {
+      <app-skill-group [group]="group" />
+    }
+  </div>
+</section>

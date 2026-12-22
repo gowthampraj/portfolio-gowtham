@@ -1,0 +1,24 @@
+<section id="contact" class="contact page-width" aria-labelledby="contact-heading">
+  <div class="contact__header">
+    <p class="contact__label"><span aria-hidden="true"></span>Contact</p>
+    <h2 id="contact-heading" class="contact__heading">Let's connect.</h2>
+  </div>
+
+  <div class="contact__details">
+    <p class="contact__location"><span>Location</span>{{ contact.location }}</p>
+
+    @if (contact.email) {
+      <a class="contact__link" [href]="'mailto:' + contact.email">{{ contact.email }}</a>
+    }
+
+    @if (contact.linkedin) {
+      <a class="contact__link" [href]="contact.linkedin.url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="contact.linkedin.label + ' (opens in a new tab)'">{{ contact.linkedin.label }} <span aria-hidden="true">↗</span></a>
+    }
+
+    <a class="contact__link" href="resume.pdf" download="Gowtham_P_Raj_Resume.pdf" aria-label="Download Gowtham P Raj's resume as a PDF">Download Resume <span aria-hidden="true">&#8595;</span></a>
+
+    @if (contact.github) {
+      <a class="contact__link" [href]="contact.github.url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="contact.github.label + ' (opens in a new tab)'">{{ contact.github.label }} <span aria-hidden="true">↗</span></a>
+    }
+  </div>
+</section>

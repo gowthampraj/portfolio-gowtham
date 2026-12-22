@@ -1,0 +1,35 @@
+<article class="project-card">
+  <div class="project-card__topline">
+    <p class="project-card__category">{{ project().category }}</p>
+  </div>
+
+  <h3 class="project-card__name">{{ project().name }}</h3>
+  @if (project().period; as period) {
+    <p class="project-card__period">{{ period }}</p>
+  }
+  <p class="project-card__description">{{ project().description }}</p>
+
+  <div class="project-card__contribution">
+    <p class="project-card__label">My contribution</p>
+    <p>{{ project().contribution }}</p>
+  </div>
+
+  @if (project().links?.length) {
+    <div class="project-card__links" aria-label="Project links">
+      @for (link of project().links; track link.url) {
+        <a
+          [href]="link.url"
+          target="_blank"
+          rel="noopener noreferrer"
+          [attr.aria-label]="link.label + ' (opens in a new tab)'"
+        >{{ link.label }} <span aria-hidden="true">↗</span></a>
+      }
+    </div>
+  }
+
+  <ul class="project-card__technologies" aria-label="Technologies used in {{ project().name }}">
+    @for (technology of project().technologies; track technology) {
+      <li>{{ technology }}</li>
+    }
+  </ul>
+</article>

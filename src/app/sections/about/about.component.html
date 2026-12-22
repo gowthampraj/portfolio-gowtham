@@ -1,0 +1,21 @@
+<section id="about" class="about page-width" aria-labelledby="about-heading">
+  <div class="about__layout">
+    <p class="about__label"><span aria-hidden="true"></span>{{ about.label }}</p>
+
+    <div>
+      <h2 id="about-heading" class="about__heading">{{ about.heading }}</h2>
+
+      <div class="about__paragraphs">
+        @for (paragraph of about.paragraphs; track paragraph) {
+          <p>{{ paragraph }}</p>
+        }
+      </div>
+
+      <ul class="about__highlights" aria-label="Career highlights">
+        @for (highlight of about.highlights; track highlight) {
+          <li class="about__highlight">{{ highlight }}</li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>

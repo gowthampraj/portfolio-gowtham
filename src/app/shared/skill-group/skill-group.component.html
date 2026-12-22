@@ -1,0 +1,8 @@
+<article class="skill-group">
+  <h3 class="skill-group__title">{{ group().title }}</h3>
+  <ul class="skill-group__tags" aria-label="{{ group().title }} technologies">
+    @for (skill of group().skills; track skill) {
+      <li class="skill-tag">{{ skill }}</li>
+    }
+  </ul>
+</article>

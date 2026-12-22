@@ -1,0 +1,35 @@
+<section id="home" class="hero page-width" aria-labelledby="hero-name">
+  <div class="hero__content">
+    <p class="hero__eyebrow"><span aria-hidden="true"></span>{{ profile.role }}</p>
+    <h1 id="hero-name" class="hero__name">{{ profile.name }}</h1>
+    <h2 class="hero__headline">{{ profile.headline }}</h2>
+    <p class="hero__description">{{ profile.description }}</p>
+
+    <div class="hero__actions" aria-label="Portfolio actions">
+      <a class="action action--primary" href="#projects">View Projects <span aria-hidden="true">&#8599;</span></a>
+      <a class="action action--secondary" href="resume.pdf" download="Gowtham_P_Raj_Resume.pdf">Download Resume <span aria-hidden="true">&#8595;</span></a>
+    </div>
+  </div>
+
+  <div class="hero__visual">
+    <div class="portrait-frame">
+      <img
+        [src]="profile.portrait.src"
+        [alt]="profile.portrait.alt"
+        [width]="profile.portrait.width"
+        [height]="profile.portrait.height"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
+  </div>
+
+  <div class="expertise">
+    <p class="expertise__label">SELECTED EXPERTISE</p>
+    <ul class="expertise__list" aria-label="Technology highlights">
+      @for (technology of profile.technologies; track technology) {
+        <li>{{ technology }}</li>
+      }
+    </ul>
+  </div>
+</section>
